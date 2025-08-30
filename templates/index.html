@@ -6,6 +6,7 @@
     <title>PDF Utility App</title>
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   </head>
   <body>
     <div class="container">
@@ -22,7 +23,8 @@
               <h2>Merge PDFs</h2>
             </div>
             <div class="upload-area" id="mergeUpload">
-              <input type="file" name="files" multiple accept="application/pdf" required>
+              <label for="merge-files" class="sr-only">Choose PDF files to merge</label>
+              <input type="file" id="merge-files" name="files" multiple accept="application/pdf" required title="Choose PDF files to merge">
               <div class="upload-text">
                 <i class="fas fa-cloud-upload-alt"></i>
                 <p>Drop files here or click to upload</p>
@@ -42,7 +44,8 @@
               <h2>Split PDF</h2>
             </div>
             <div class="upload-area">
-              <input type="file" name="file" accept="application/pdf" required>
+              <label for="split-file" class="sr-only">Choose PDF file to split</label>
+              <input type="file" id="split-file" name="file" accept="application/pdf" required title="Choose PDF file to split">
               <div class="upload-text">
                 <i class="fas fa-file-pdf"></i>
                 <p>Drop PDF here or click to upload</p>
@@ -64,7 +67,8 @@
               <h2>Convert Image to PDF</h2>
             </div>
             <div class="upload-area">
-              <input type="file" name="image" accept="image/*" required>
+              <label for="convert-image" class="sr-only">Choose image to convert to PDF</label>
+              <input type="file" id="convert-image" name="image" accept="image/*" required title="Choose image to convert">
               <div class="upload-text">
                 <i class="fas fa-images"></i>
                 <p>Drop image here or click to upload</p>
@@ -84,7 +88,8 @@
               <h2>Compress PDF</h2>
             </div>
             <div class="upload-area">
-              <input type="file" name="file" accept="application/pdf" required>
+              <label for="compress-file" class="sr-only">Choose PDF file to compress</label>
+              <input type="file" id="compress-file" name="file" accept="application/pdf" required title="Choose PDF file to compress">
               <div class="upload-text">
                 <i class="fas fa-file-archive"></i>
                 <p>Drop PDF here or click to upload</p>
