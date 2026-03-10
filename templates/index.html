@@ -1,141 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Utility App</title>
-    <link rel="stylesheet" href="/static/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div class="container">
-      <div class="app-header">
-        <h1>📄 PDF Utility App</h1>
-        <p class="subtitle">Your all-in-one PDF toolbox</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Toolkit — Your All-in-One PDF Tools</title>
+  <meta name="description" content="Merge, split, compress, rotate, and convert PDFs — all free, fast, and in your browser.">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Processing your file...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">PDF<span class="logo-accent">Toolkit</span></span>
+      </div>
+      <p class="header-tagline">Fast · Free · Powerful</p>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">All Your PDF Tools<br><span class="gradient-text">in One Place</span></h1>
+    <p class="hero-sub">Merge, split, compress, rotate, and convert — right in your browser. No sign-up. No limits.</p>
+  </section>
+
+  <!-- Tab Nav -->
+  <nav class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="merge"><i class="fas fa-layer-group"></i> Merge</button>
+    <button class="tab-btn" data-tab="split"><i class="fas fa-cut"></i> Split</button>
+    <button class="tab-btn" data-tab="compress"><i class="fas fa-compress-alt"></i> Compress</button>
+    <button class="tab-btn" data-tab="convert"><i class="fas fa-image"></i> Image → PDF</button>
+    <button class="tab-btn" data-tab="rotate"><i class="fas fa-redo"></i> Rotate</button>
+  </nav>
+
+  <!-- Tool Panels -->
+  <main class="tool-area">
+
+    <!-- ======= MERGE ======= -->
+    <div class="panel active" id="panel-merge">
+      <div class="panel-header">
+        <span class="panel-icon"><i class="fas fa-layer-group"></i></span>
+        <div>
+          <h2>Merge PDFs</h2>
+          <p>Combine multiple PDF files into one document</p>
+        </div>
       </div>
 
-      <div class="features-grid">
-        <div class="feature-card">
-          <form action="/merge" method="POST" enctype="multipart/form-data">
-            <div class="card-header">
-              <i class="fas fa-object-group"></i>
-              <h2>Merge PDFs</h2>
-            </div>
-            <div class="upload-area" id="mergeUpload">
-              <label for="merge-files" class="sr-only">Choose PDF files to merge</label>
-              <input type="file" id="merge-files" name="files" multiple accept="application/pdf" required title="Choose PDF files to merge">
-              <div class="upload-text">
-                <i class="fas fa-cloud-upload-alt"></i>
-                <p>Drop files here or click to upload</p>
-                <span class="file-hint">Select multiple PDF files</span>
-              </div>
-            </div>
-            <button type="submit">
-              <i class="fas fa-magic"></i> Merge PDFs
-            </button>
-          </form>
-        </div>
-
-        <div class="feature-card">
-          <form action="/split" method="POST" enctype="multipart/form-data">
-            <div class="card-header">
-              <i class="fas fa-cut"></i>
-              <h2>Split PDF</h2>
-            </div>
-            <div class="upload-area">
-              <label for="split-file" class="sr-only">Choose PDF file to split</label>
-              <input type="file" id="split-file" name="file" accept="application/pdf" required title="Choose PDF file to split">
-              <div class="upload-text">
-                <i class="fas fa-file-pdf"></i>
-                <p>Drop PDF here or click to upload</p>
-              </div>
-            </div>
-            <div class="input-group">
-              <input type="number" name="page" placeholder="Split at page number" required min="1">
-            </div>
-            <button type="submit">
-              <i class="fas fa-scissors"></i> Split PDF
-            </button>
-          </form>
-        </div>
-
-        <div class="feature-card">
-          <form action="/convert" method="POST" enctype="multipart/form-data">
-            <div class="card-header">
-              <i class="fas fa-image"></i>
-              <h2>Convert Image to PDF</h2>
-            </div>
-            <div class="upload-area">
-              <label for="convert-image" class="sr-only">Choose image to convert to PDF</label>
-              <input type="file" id="convert-image" name="image" accept="image/*" required title="Choose image to convert">
-              <div class="upload-text">
-                <i class="fas fa-images"></i>
-                <p>Drop image here or click to upload</p>
-                <span class="file-hint">Supports JPG, PNG, etc.</span>
-              </div>
-            </div>
-            <button type="submit">
-              <i class="fas fa-exchange-alt"></i> Convert to PDF
-            </button>
-          </form>
-        </div>
-
-        <div class="feature-card">
-          <form action="/compress" method="POST" enctype="multipart/form-data">
-            <div class="card-header">
-              <i class="fas fa-compress-alt"></i>
-              <h2>Compress PDF</h2>
-            </div>
-            <div class="upload-area">
-              <label for="compress-file" class="sr-only">Choose PDF file to compress</label>
-              <input type="file" id="compress-file" name="file" accept="application/pdf" required title="Choose PDF file to compress">
-              <div class="upload-text">
-                <i class="fas fa-file-archive"></i>
-                <p>Drop PDF here or click to upload</p>
-              </div>
-            </div>
-            <button type="submit">
-              <i class="fas fa-compress"></i> Compress PDF
-            </button>
-          </form>
-        </div>
+      <div class="upload-zone" id="mergeZone" data-input="mergeInput">
+        <input type="file" id="mergeInput" multiple accept="application/pdf">
+        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+        <p class="upload-primary">Drop PDF files here</p>
+        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+        <span class="upload-hint">Multiple files allowed · Max 10MB each · Max 50MB total</span>
       </div>
+      <div class="file-list" id="mergeFileList"></div>
+
+      <button class="action-btn" id="mergeBtn" onclick="handleMerge()">
+        <i class="fas fa-magic"></i> Merge PDFs
+      </button>
     </div>
 
-    <script>
-      // Add drag and drop functionality
-      document.querySelectorAll('.upload-area').forEach(area => {
-        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-          area.addEventListener(eventName, preventDefaults, false);
-        });
+    <!-- ======= SPLIT ======= -->
+    <div class="panel" id="panel-split">
+      <div class="panel-header">
+        <span class="panel-icon"><i class="fas fa-cut"></i></span>
+        <div>
+          <h2>Split PDF</h2>
+          <p>Split a PDF into two parts at a specific page</p>
+        </div>
+      </div>
 
-        function preventDefaults(e) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
+      <div class="upload-zone" id="splitZone" data-input="splitInput">
+        <input type="file" id="splitInput" accept="application/pdf">
+        <i class="fas fa-file-pdf upload-icon"></i>
+        <p class="upload-primary">Drop a PDF file here</p>
+        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+        <span class="upload-hint">Single PDF only</span>
+      </div>
+      <div class="file-list" id="splitFileList"></div>
 
-        ['dragenter', 'dragover'].forEach(eventName => {
-          area.addEventListener(eventName, () => area.classList.add('highlight'), false);
-        });
+      <div class="input-row">
+        <label for="splitPage">Split after page:</label>
+        <input type="number" id="splitPage" min="1" placeholder="e.g. 3" class="number-input">
+      </div>
 
-        ['dragleave', 'drop'].forEach(eventName => {
-          area.addEventListener(eventName, () => area.classList.remove('highlight'), false);
-        });
+      <button class="action-btn" id="splitBtn" onclick="handleSplit()">
+        <i class="fas fa-scissors"></i> Split PDF
+      </button>
+    </div>
 
-        area.addEventListener('drop', handleDrop, false);
-      });
+    <!-- ======= COMPRESS ======= -->
+    <div class="panel" id="panel-compress">
+      <div class="panel-header">
+        <span class="panel-icon"><i class="fas fa-compress-alt"></i></span>
+        <div>
+          <h2>Compress PDF</h2>
+          <p>Reduce PDF file size while preserving quality</p>
+        </div>
+      </div>
 
-      function handleDrop(e) {
-        const dt = e.dataTransfer;
-        const files = dt.files;
-        const input = this.querySelector('input[type="file"]');
-        input.files = files;
-        
-        // Update upload text to show selected files
-        const fileNames = Array.from(files).map(f => f.name).join(', ');
-        this.querySelector('.upload-text p').textContent = fileNames;
+      <div class="upload-zone" id="compressZone" data-input="compressInput">
+        <input type="file" id="compressInput" accept="application/pdf">
+        <i class="fas fa-file-archive upload-icon"></i>
+        <p class="upload-primary">Drop a PDF file here</p>
+        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+        <span class="upload-hint">Single PDF only</span>
+      </div>
+      <div class="file-list" id="compressFileList"></div>
+
+      <button class="action-btn" id="compressBtn" onclick="handleCompress()">
+        <i class="fas fa-compress"></i> Compress PDF
+      </button>
+    </div>
+
+    <!-- ======= CONVERT ======= -->
+    <div class="panel" id="panel-convert">
+      <div class="panel-header">
+        <span class="panel-icon"><i class="fas fa-image"></i></span>
+        <div>
+          <h2>Image to PDF</h2>
+          <p>Convert JPG, PNG or other images to a PDF file</p>
+        </div>
+      </div>
+
+      <div class="upload-zone" id="convertZone" data-input="convertInput">
+        <input type="file" id="convertInput" accept="image/*">
+        <i class="fas fa-images upload-icon"></i>
+        <p class="upload-primary">Drop an image here</p>
+        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+        <span class="upload-hint">JPG, PNG, WebP, GIF, BMP supported</span>
+      </div>
+      <div class="file-list" id="convertFileList"></div>
+
+      <button class="action-btn" id="convertBtn" onclick="handleConvert()">
+        <i class="fas fa-exchange-alt"></i> Convert to PDF
+      </button>
+    </div>
+
+    <!-- ======= ROTATE ======= -->
+    <div class="panel" id="panel-rotate">
+      <div class="panel-header">
+        <span class="panel-icon"><i class="fas fa-redo"></i></span>
+        <div>
+          <h2>Rotate PDF</h2>
+          <p>Rotate all pages in a PDF by 90°, 180°, or 270°</p>
+        </div>
+      </div>
+
+      <div class="upload-zone" id="rotateZone" data-input="rotateInput">
+        <input type="file" id="rotateInput" accept="application/pdf">
+        <i class="fas fa-sync upload-icon"></i>
+        <p class="upload-primary">Drop a PDF file here</p>
+        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+        <span class="upload-hint">Single PDF only</span>
+      </div>
+      <div class="file-list" id="rotateFileList"></div>
+
+      <div class="rotate-options">
+        <button class="rotate-opt active" data-deg="90" onclick="selectRotation(this)">
+          <i class="fas fa-redo"></i> 90°
+        </button>
+        <button class="rotate-opt" data-deg="180" onclick="selectRotation(this)">
+          <i class="fas fa-sync"></i> 180°
+        </button>
+        <button class="rotate-opt" data-deg="270" onclick="selectRotation(this)">
+          <i class="fas fa-undo"></i> 270°
+        </button>
+      </div>
+
+      <button class="action-btn" id="rotateBtn" onclick="handleRotate()">
+        <i class="fas fa-redo"></i> Rotate PDF
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Result Modal -->
+  <div class="modal-backdrop hidden" id="resultModal">
+    <div class="modal">
+      <div class="modal-icon success"><i class="fas fa-check-circle"></i></div>
+      <h2 id="modalTitle">Done!</h2>
+      <p id="modalSubtitle">Your file is ready to download.</p>
+      <div id="modalStats" class="modal-stats"></div>
+      <div id="modalDownloads" class="modal-downloads"></div>
+      <button class="modal-close-btn" onclick="closeModal()"><i class="fas fa-home"></i> Back to Tools</button>
+    </div>
+  </div>
+
+  <!-- Features Strip -->
+  <section class="features-strip">
+    <div class="feature-chip"><i class="fas fa-lock"></i> Private &amp; Secure</div>
+    <div class="feature-chip"><i class="fas fa-bolt"></i> Fast Processing</div>
+    <div class="feature-chip"><i class="fas fa-infinity"></i> No File Limits</div>
+    <div class="feature-chip"><i class="fas fa-mobile-alt"></i> Mobile Friendly</div>
+  </section>
+
+  <footer class="site-footer">
+    <p>PDF Toolkit &copy; 2025 &mdash; All processing happens on the server. Your files are deleted immediately after.</p>
+  </footer>
+
+<script>
+  // ==================== TAB NAVIGATION ====================
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ==================== UPLOAD ZONES ====================
+  document.querySelectorAll('.upload-zone').forEach(zone => {
+    const inputId = zone.dataset.input;
+    const input = document.getElementById(inputId);
+
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      if (input.multiple) {
+        input.files = e.dataTransfer.files;
+      } else {
+        const dt = new DataTransfer();
+        dt.items.add(e.dataTransfer.files[0]);
+        input.files = dt.files;
       }
-    </script>
-  </body>
+      updateFileList(input);
+    });
+
+    input.addEventListener('change', () => updateFileList(input));
+  });
+
+  function updateFileList(input) {
+    const panelId = input.closest('.panel').id;
+    const listEl = input.closest('.panel').querySelector('.file-list');
+    listEl.innerHTML = '';
+    if (!input.files.length) return;
+
+    Array.from(input.files).forEach(file => {
+      const item = document.createElement('div');
+      item.className = 'file-item';
+      item.innerHTML = `
+        <span class="file-item-icon"><i class="fas fa-file-pdf"></i></span>
+        <span class="file-item-name">${escapeHtml(file.name)}</span>
+        <span class="file-item-size">${formatSize(file.size)}</span>
+      `;
+      listEl.appendChild(item);
+    });
+  }
+
+  // ==================== FORMAT HELPERS ====================
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1024 / 1024).toFixed(2) + ' MB';
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ==================== TOAST ====================
+  function toast(msg, type = 'info') {
+    const t = document.createElement('div');
+    t.className = `toast toast-${type}`;
+    const icons = { success: 'check-circle', error: 'exclamation-circle', info: 'info-circle' };
+    t.innerHTML = `<i class="fas fa-${icons[type] || 'info-circle'}"></i> ${msg}`;
+    document.getElementById('toastContainer').appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 4000);
+  }
+
+  // ==================== LOADING ====================
+  function showLoading(msg = 'Processing your file...') {
+    document.getElementById('loadingMsg').textContent = msg;
+    document.getElementById('loadingOverlay').classList.remove('hidden');
+  }
+
+  function hideLoading() {
+    document.getElementById('loadingOverlay').classList.add('hidden');
+  }
+
+  // ==================== RESULT MODAL ====================
+  function showResult(title, subtitle, downloads, stats = '') {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalSubtitle').textContent = subtitle;
+    document.getElementById('modalStats').innerHTML = stats;
+    const dl = document.getElementById('modalDownloads');
+    dl.innerHTML = '';
+    downloads.forEach(d => {
+      const a = document.createElement('a');
+      a.href = d.url;
+      a.className = 'download-btn';
+      a.download = true;
+      a.innerHTML = `<i class="fas fa-download"></i> ${escapeHtml(d.name)} <span class="dl-size">${formatSize(d.size)}</span>`;
+      dl.appendChild(a);
+    });
+    document.getElementById('resultModal').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('resultModal').classList.add('hidden');
+  }
+
+  // ==================== MERGE ====================
+  async function handleMerge() {
+    const input = document.getElementById('mergeInput');
+    if (!input.files.length || input.files.length < 2) {
+      toast('Please select at least 2 PDF files to merge.', 'error'); return;
+    }
+    const fd = new FormData();
+    Array.from(input.files).forEach(f => fd.append('files', f));
+    showLoading('Merging PDFs...');
+    try {
+      const res = await fetch('/merge', { method: 'POST', body: fd });
+      const data = await res.json();
+      hideLoading();
+      if (!res.ok || data.error) { toast(data.error || 'Merge failed.', 'error'); return; }
+      showResult('Merge Complete!', `${input.files.length} files merged successfully.`,
+        [{ url: data.download_url, name: data.filename, size: data.size }]);
+    } catch(e) { hideLoading(); toast('Network error. Please try again.', 'error'); }
+  }
+
+  // ==================== SPLIT ====================
+  async function handleSplit() {
+    const input = document.getElementById('splitInput');
+    const page = document.getElementById('splitPage').value;
+    if (!input.files.length) { toast('Please select a PDF file.', 'error'); return; }
+    if (!page || parseInt(page) < 1) { toast('Please enter a valid page number to split at.', 'error'); return; }
+    const fd = new FormData();
+    fd.append('file', input.files[0]);
+    fd.append('page', page);
+    showLoading('Splitting PDF...');
+    try {
+      const res = await fetch('/split', { method: 'POST', body: fd });
+      const data = await res.json();
+      hideLoading();
+      if (!res.ok || data.error) { toast(data.error || 'Split failed.', 'error'); return; }
+      showResult('Split Complete!', `PDF split into 2 parts after page ${page}.`,
+        data.files.map(f => ({ url: f.download_url, name: f.filename, size: f.size })));
+    } catch(e) { hideLoading(); toast('Network error. Please try again.', 'error'); }
+  }
+
+  // ==================== COMPRESS ====================
+  async function handleCompress() {
+    const input = document.getElementById('compressInput');
+    if (!input.files.length) { toast('Please select a PDF file.', 'error'); return; }
+    const fd = new FormData();
+    fd.append('file', input.files[0]);
+    showLoading('Compressing PDF...');
+    try {
+      const res = await fetch('/compress', { method: 'POST', body: fd });
+      const data = await res.json();
+      hideLoading();
+      if (!res.ok || data.error) { toast(data.error || 'Compression failed.', 'error'); return; }
+      const statsHtml = `
+        <div class="stat-row">
+          <span>Original size</span><span>${formatSize(data.original_size)}</span>
+        </div>
+        <div class="stat-row">
+          <span>Compressed size</span><span>${formatSize(data.size)}</span>
+        </div>
+        <div class="stat-row highlight">
+          <span>Size reduction</span><span>${data.reduction}%</span>
+        </div>`;
+      showResult('Compression Complete!', 'Your PDF has been compressed.', 
+        [{ url: data.download_url, name: data.filename, size: data.size }], statsHtml);
+    } catch(e) { hideLoading(); toast('Network error. Please try again.', 'error'); }
+  }
+
+  // ==================== CONVERT ====================
+  async function handleConvert() {
+    const input = document.getElementById('convertInput');
+    if (!input.files.length) { toast('Please select an image file.', 'error'); return; }
+    const fd = new FormData();
+    fd.append('image', input.files[0]);
+    showLoading('Converting image to PDF...');
+    try {
+      const res = await fetch('/convert', { method: 'POST', body: fd });
+      const data = await res.json();
+      hideLoading();
+      if (!res.ok || data.error) { toast(data.error || 'Conversion failed.', 'error'); return; }
+      showResult('Conversion Complete!', 'Your image has been converted to PDF.',
+        [{ url: data.download_url, name: data.filename, size: data.size }]);
+    } catch(e) { hideLoading(); toast('Network error. Please try again.', 'error'); }
+  }
+
+  // ==================== ROTATE ====================
+  let selectedDeg = 90;
+
+  function selectRotation(btn) {
+    document.querySelectorAll('.rotate-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedDeg = parseInt(btn.dataset.deg);
+  }
+
+  async function handleRotate() {
+    const input = document.getElementById('rotateInput');
+    if (!input.files.length) { toast('Please select a PDF file.', 'error'); return; }
+    const fd = new FormData();
+    fd.append('file', input.files[0]);
+    fd.append('degrees', selectedDeg);
+    showLoading(`Rotating PDF by ${selectedDeg}°...`);
+    try {
+      const res = await fetch('/rotate', { method: 'POST', body: fd });
+      const data = await res.json();
+      hideLoading();
+      if (!res.ok || data.error) { toast(data.error || 'Rotation failed.', 'error'); return; }
+      showResult('Rotation Complete!', `All pages rotated by ${selectedDeg}°.`,
+        [{ url: data.download_url, name: data.filename, size: data.size }]);
+    } catch(e) { hideLoading(); toast('Network error. Please try again.', 'error'); }
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('resultModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
 </html>

@@ -5,13 +5,12 @@ def compress_pdf(input_path):
     writer = PdfWriter()
 
     for page in reader.pages:
-        # Add each page to the writer
-        writer.add_page(page)
-        
-        # Apply compression to each page's contents
+        # Compress content streams before adding to writer
         page.compress_content_streams()
+        writer.add_page(page)
 
     # Preserve metadata
-    writer.add_metadata(reader.metadata)
+    if reader.metadata:
+        writer.add_metadata(reader.metadata)
 
     return writer
