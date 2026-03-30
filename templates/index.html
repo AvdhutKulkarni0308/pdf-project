@@ -7,7 +7,7 @@
   <meta name="description" content="Merge, split, compress, rotate, and convert PDFs — all free, fast, and in your browser.">
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -22,175 +22,233 @@
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="logo">
-        <span class="logo-icon">⚡</span>
-        <span class="logo-text">PDF<span class="logo-accent">Toolkit</span></span>
-      </div>
-      <p class="header-tagline">Fast · Free · Powerful</p>
-    </div>
-  </header>
+  <!-- ===================== PAGE ===================== -->
+  <div class="page-wrap">
 
-  <!-- Hero -->
-  <section class="hero">
-    <h1 class="hero-title">All Your PDF Tools<br><span class="gradient-text">in One Place</span></h1>
-    <p class="hero-sub">Merge, split, compress, rotate, and convert — right in your browser. No sign-up. No limits.</p>
-  </section>
-
-  <!-- Tab Nav -->
-  <nav class="tab-nav" id="tabNav">
-    <button class="tab-btn active" data-tab="merge"><i class="fas fa-layer-group"></i> Merge</button>
-    <button class="tab-btn" data-tab="split"><i class="fas fa-cut"></i> Split</button>
-    <button class="tab-btn" data-tab="compress"><i class="fas fa-compress-alt"></i> Compress</button>
-    <button class="tab-btn" data-tab="convert"><i class="fas fa-image"></i> Image → PDF</button>
-    <button class="tab-btn" data-tab="rotate"><i class="fas fa-redo"></i> Rotate</button>
-  </nav>
-
-  <!-- Tool Panels -->
-  <main class="tool-area">
-
-    <!-- ======= MERGE ======= -->
-    <div class="panel active" id="panel-merge">
-      <div class="panel-header">
-        <span class="panel-icon"><i class="fas fa-layer-group"></i></span>
-        <div>
-          <h2>Merge PDFs</h2>
-          <p>Combine multiple PDF files into one document</p>
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-badge">⚡</span>
+          <span class="logo-text">PDF<span class="logo-accent">Toolkit</span></span>
+        </div>
+        <div class="header-chips">
+          <span class="hchip hchip-pink"><i class="fas fa-lock"></i> Secure</span>
+          <span class="hchip hchip-blue"><i class="fas fa-bolt"></i> Fast</span>
+          <span class="hchip hchip-green"><i class="fas fa-infinity"></i> Free</span>
         </div>
       </div>
+    </header>
 
-      <div class="upload-zone" id="mergeZone" data-input="mergeInput">
-        <input type="file" id="mergeInput" multiple accept="application/pdf">
-        <i class="fas fa-cloud-upload-alt upload-icon"></i>
-        <p class="upload-primary">Drop PDF files here</p>
-        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
-        <span class="upload-hint">Multiple files allowed · Max 10MB each · Max 50MB total</span>
-      </div>
-      <div class="file-list" id="mergeFileList"></div>
+    <!-- APP CONTAINER -->
+    <div class="app-container">
 
-      <button class="action-btn" id="mergeBtn" onclick="handleMerge()">
-        <i class="fas fa-magic"></i> Merge PDFs
-      </button>
-    </div>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-badge">✨ 100% Free &amp; Instant — No Sign-up</div>
+        <h1 class="hero-title">All Your PDF Tools<br><span class="hero-highlight">in One Place</span></h1>
+        <p class="hero-sub">Merge, split, compress, rotate, and convert — right in your browser. No sign-up. No limits.</p>
+      </section>
 
-    <!-- ======= SPLIT ======= -->
-    <div class="panel" id="panel-split">
-      <div class="panel-header">
-        <span class="panel-icon"><i class="fas fa-cut"></i></span>
-        <div>
-          <h2>Split PDF</h2>
-          <p>Split a PDF into two parts at a specific page</p>
-        </div>
-      </div>
-
-      <div class="upload-zone" id="splitZone" data-input="splitInput">
-        <input type="file" id="splitInput" accept="application/pdf">
-        <i class="fas fa-file-pdf upload-icon"></i>
-        <p class="upload-primary">Drop a PDF file here</p>
-        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
-        <span class="upload-hint">Single PDF only</span>
-      </div>
-      <div class="file-list" id="splitFileList"></div>
-
-      <div class="input-row">
-        <label for="splitPage">Split after page:</label>
-        <input type="number" id="splitPage" min="1" placeholder="e.g. 3" class="number-input">
-      </div>
-
-      <button class="action-btn" id="splitBtn" onclick="handleSplit()">
-        <i class="fas fa-scissors"></i> Split PDF
-      </button>
-    </div>
-
-    <!-- ======= COMPRESS ======= -->
-    <div class="panel" id="panel-compress">
-      <div class="panel-header">
-        <span class="panel-icon"><i class="fas fa-compress-alt"></i></span>
-        <div>
-          <h2>Compress PDF</h2>
-          <p>Reduce PDF file size while preserving quality</p>
-        </div>
-      </div>
-
-      <div class="upload-zone" id="compressZone" data-input="compressInput">
-        <input type="file" id="compressInput" accept="application/pdf">
-        <i class="fas fa-file-archive upload-icon"></i>
-        <p class="upload-primary">Drop a PDF file here</p>
-        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
-        <span class="upload-hint">Single PDF only</span>
-      </div>
-      <div class="file-list" id="compressFileList"></div>
-
-      <button class="action-btn" id="compressBtn" onclick="handleCompress()">
-        <i class="fas fa-compress"></i> Compress PDF
-      </button>
-    </div>
-
-    <!-- ======= CONVERT ======= -->
-    <div class="panel" id="panel-convert">
-      <div class="panel-header">
-        <span class="panel-icon"><i class="fas fa-image"></i></span>
-        <div>
-          <h2>Image to PDF</h2>
-          <p>Convert JPG, PNG or other images to a PDF file</p>
-        </div>
-      </div>
-
-      <div class="upload-zone" id="convertZone" data-input="convertInput">
-        <input type="file" id="convertInput" accept="image/*">
-        <i class="fas fa-images upload-icon"></i>
-        <p class="upload-primary">Drop an image here</p>
-        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
-        <span class="upload-hint">JPG, PNG, WebP, GIF, BMP supported</span>
-      </div>
-      <div class="file-list" id="convertFileList"></div>
-
-      <button class="action-btn" id="convertBtn" onclick="handleConvert()">
-        <i class="fas fa-exchange-alt"></i> Convert to PDF
-      </button>
-    </div>
-
-    <!-- ======= ROTATE ======= -->
-    <div class="panel" id="panel-rotate">
-      <div class="panel-header">
-        <span class="panel-icon"><i class="fas fa-redo"></i></span>
-        <div>
-          <h2>Rotate PDF</h2>
-          <p>Rotate all pages in a PDF by 90°, 180°, or 270°</p>
-        </div>
-      </div>
-
-      <div class="upload-zone" id="rotateZone" data-input="rotateInput">
-        <input type="file" id="rotateInput" accept="application/pdf">
-        <i class="fas fa-sync upload-icon"></i>
-        <p class="upload-primary">Drop a PDF file here</p>
-        <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
-        <span class="upload-hint">Single PDF only</span>
-      </div>
-      <div class="file-list" id="rotateFileList"></div>
-
-      <div class="rotate-options">
-        <button class="rotate-opt active" data-deg="90" onclick="selectRotation(this)">
-          <i class="fas fa-redo"></i> 90°
+      <!-- TAB NAV -->
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn t-merge active" data-tab="merge">
+          <i class="fas fa-layer-group"></i><span>Merge</span>
         </button>
-        <button class="rotate-opt" data-deg="180" onclick="selectRotation(this)">
-          <i class="fas fa-sync"></i> 180°
+        <button class="tab-btn t-split" data-tab="split">
+          <i class="fas fa-cut"></i><span>Split</span>
         </button>
-        <button class="rotate-opt" data-deg="270" onclick="selectRotation(this)">
-          <i class="fas fa-undo"></i> 270°
+        <button class="tab-btn t-compress" data-tab="compress">
+          <i class="fas fa-compress-alt"></i><span>Compress</span>
         </button>
-      </div>
+        <button class="tab-btn t-convert" data-tab="convert">
+          <i class="fas fa-image"></i><span>Image → PDF</span>
+        </button>
+        <button class="tab-btn t-rotate" data-tab="rotate">
+          <i class="fas fa-redo"></i><span>Rotate</span>
+        </button>
+      </nav>
 
-      <button class="action-btn" id="rotateBtn" onclick="handleRotate()">
-        <i class="fas fa-redo"></i> Rotate PDF
-      </button>
-    </div>
+      <!-- TOOL PANELS -->
+      <main class="tool-area">
 
-  </main>
+        <!-- ======= MERGE ======= -->
+        <div class="panel active" id="panel-merge">
+          <div class="tool-card tc-merge">
+            <div class="card-stripe stripe-merge"></div>
+            <div class="panel-header">
+              <span class="panel-icon pi-merge"><i class="fas fa-layer-group"></i></span>
+              <div class="panel-title">
+                <h2>Merge PDFs</h2>
+                <p>Combine multiple PDF files into one document</p>
+              </div>
+              <span class="tool-badge badge-merge">MERGE</span>
+            </div>
 
-  <!-- Result Modal -->
+            <div class="upload-zone uz-merge" id="mergeZone" data-input="mergeInput">
+              <input type="file" id="mergeInput" multiple accept="application/pdf">
+              <i class="fas fa-cloud-upload-alt upload-icon"></i>
+              <p class="upload-primary">Drop PDF files here</p>
+              <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+              <span class="upload-hint">Multiple files · Max 10MB each · Max 50MB total</span>
+            </div>
+            <div class="file-list" id="mergeFileList"></div>
+
+            <button class="action-btn ab-merge" id="mergeBtn" onclick="handleMerge()">
+              <i class="fas fa-magic"></i> Merge PDFs →
+            </button>
+          </div>
+        </div>
+
+        <!-- ======= SPLIT ======= -->
+        <div class="panel" id="panel-split">
+          <div class="tool-card tc-split">
+            <div class="card-stripe stripe-split"></div>
+            <div class="panel-header">
+              <span class="panel-icon pi-split"><i class="fas fa-cut"></i></span>
+              <div class="panel-title">
+                <h2>Split PDF</h2>
+                <p>Split a PDF into two parts at a specific page</p>
+              </div>
+              <span class="tool-badge badge-split">SPLIT</span>
+            </div>
+
+            <div class="upload-zone uz-split" id="splitZone" data-input="splitInput">
+              <input type="file" id="splitInput" accept="application/pdf">
+              <i class="fas fa-file-pdf upload-icon"></i>
+              <p class="upload-primary">Drop a PDF file here</p>
+              <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+              <span class="upload-hint">Single PDF only</span>
+            </div>
+            <div class="file-list" id="splitFileList"></div>
+
+            <div class="input-row">
+              <label for="splitPage">Split after page:</label>
+              <input type="number" id="splitPage" min="1" placeholder="e.g. 3" class="number-input ni-split">
+            </div>
+
+            <button class="action-btn ab-split" id="splitBtn" onclick="handleSplit()">
+              <i class="fas fa-scissors"></i> Split PDF →
+            </button>
+          </div>
+        </div>
+
+        <!-- ======= COMPRESS ======= -->
+        <div class="panel" id="panel-compress">
+          <div class="tool-card tc-compress">
+            <div class="card-stripe stripe-compress"></div>
+            <div class="panel-header">
+              <span class="panel-icon pi-compress"><i class="fas fa-compress-alt"></i></span>
+              <div class="panel-title">
+                <h2>Compress PDF</h2>
+                <p>Reduce PDF file size while preserving quality</p>
+              </div>
+              <span class="tool-badge badge-compress">COMPRESS</span>
+            </div>
+
+            <div class="upload-zone uz-compress" id="compressZone" data-input="compressInput">
+              <input type="file" id="compressInput" accept="application/pdf">
+              <i class="fas fa-file-archive upload-icon"></i>
+              <p class="upload-primary">Drop a PDF file here</p>
+              <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+              <span class="upload-hint">Single PDF only</span>
+            </div>
+            <div class="file-list" id="compressFileList"></div>
+
+            <button class="action-btn ab-compress" id="compressBtn" onclick="handleCompress()">
+              <i class="fas fa-compress"></i> Compress PDF →
+            </button>
+          </div>
+        </div>
+
+        <!-- ======= CONVERT ======= -->
+        <div class="panel" id="panel-convert">
+          <div class="tool-card tc-convert">
+            <div class="card-stripe stripe-convert"></div>
+            <div class="panel-header">
+              <span class="panel-icon pi-convert"><i class="fas fa-image"></i></span>
+              <div class="panel-title">
+                <h2>Image to PDF</h2>
+                <p>Convert JPG, PNG or other images to a PDF file</p>
+              </div>
+              <span class="tool-badge badge-convert">CONVERT</span>
+            </div>
+
+            <div class="upload-zone uz-convert" id="convertZone" data-input="convertInput">
+              <input type="file" id="convertInput" accept="image/*">
+              <i class="fas fa-images upload-icon"></i>
+              <p class="upload-primary">Drop an image here</p>
+              <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+              <span class="upload-hint">JPG, PNG, WebP, GIF, BMP supported</span>
+            </div>
+            <div class="file-list" id="convertFileList"></div>
+
+            <button class="action-btn ab-convert" id="convertBtn" onclick="handleConvert()">
+              <i class="fas fa-exchange-alt"></i> Convert to PDF →
+            </button>
+          </div>
+        </div>
+
+        <!-- ======= ROTATE ======= -->
+        <div class="panel" id="panel-rotate">
+          <div class="tool-card tc-rotate">
+            <div class="card-stripe stripe-rotate"></div>
+            <div class="panel-header">
+              <span class="panel-icon pi-rotate"><i class="fas fa-redo"></i></span>
+              <div class="panel-title">
+                <h2>Rotate PDF</h2>
+                <p>Rotate all pages in a PDF by 90°, 180°, or 270°</p>
+              </div>
+              <span class="tool-badge badge-rotate">ROTATE</span>
+            </div>
+
+            <div class="upload-zone uz-rotate" id="rotateZone" data-input="rotateInput">
+              <input type="file" id="rotateInput" accept="application/pdf">
+              <i class="fas fa-sync upload-icon"></i>
+              <p class="upload-primary">Drop a PDF file here</p>
+              <p class="upload-secondary">or <span class="upload-link">click to browse</span></p>
+              <span class="upload-hint">Single PDF only</span>
+            </div>
+            <div class="file-list" id="rotateFileList"></div>
+
+            <div class="rotate-options">
+              <button class="rotate-opt ro-rotate active" data-deg="90" onclick="selectRotation(this)">
+                <i class="fas fa-redo"></i> 90°
+              </button>
+              <button class="rotate-opt ro-rotate" data-deg="180" onclick="selectRotation(this)">
+                <i class="fas fa-sync"></i> 180°
+              </button>
+              <button class="rotate-opt ro-rotate" data-deg="270" onclick="selectRotation(this)">
+                <i class="fas fa-undo"></i> 270°
+              </button>
+            </div>
+
+            <button class="action-btn ab-rotate" id="rotateBtn" onclick="handleRotate()">
+              <i class="fas fa-redo"></i> Rotate PDF →
+            </button>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- FEATURES STRIP -->
+      <section class="features-strip">
+        <div class="feature-chip fc-pink"><i class="fas fa-lock"></i> Private &amp; Secure</div>
+        <div class="feature-chip fc-blue"><i class="fas fa-bolt"></i> Fast Processing</div>
+        <div class="feature-chip fc-purple"><i class="fas fa-infinity"></i> No File Limits</div>
+        <div class="feature-chip fc-green"><i class="fas fa-mobile-alt"></i> Mobile Friendly</div>
+      </section>
+
+    </div><!-- /app-container -->
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>PDF Toolkit &copy; 2025 &mdash; All processing happens on the server. Your files are deleted immediately after.</p>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <!-- ===================== RESULT MODAL ===================== -->
   <div class="modal-backdrop hidden" id="resultModal">
     <div class="modal">
       <div class="modal-icon success"><i class="fas fa-check-circle"></i></div>
@@ -201,18 +259,6 @@
       <button class="modal-close-btn" onclick="closeModal()"><i class="fas fa-home"></i> Back to Tools</button>
     </div>
   </div>
-
-  <!-- Features Strip -->
-  <section class="features-strip">
-    <div class="feature-chip"><i class="fas fa-lock"></i> Private &amp; Secure</div>
-    <div class="feature-chip"><i class="fas fa-bolt"></i> Fast Processing</div>
-    <div class="feature-chip"><i class="fas fa-infinity"></i> No File Limits</div>
-    <div class="feature-chip"><i class="fas fa-mobile-alt"></i> Mobile Friendly</div>
-  </section>
-
-  <footer class="site-footer">
-    <p>PDF Toolkit &copy; 2025 &mdash; All processing happens on the server. Your files are deleted immediately after.</p>
-  </footer>
 
 <script>
   // ==================== TAB NAVIGATION ====================
@@ -249,7 +295,6 @@
   });
 
   function updateFileList(input) {
-    const panelId = input.closest('.panel').id;
     const listEl = input.closest('.panel').querySelector('.file-list');
     listEl.innerHTML = '';
     if (!input.files.length) return;
@@ -372,16 +417,10 @@
       hideLoading();
       if (!res.ok || data.error) { toast(data.error || 'Compression failed.', 'error'); return; }
       const statsHtml = `
-        <div class="stat-row">
-          <span>Original size</span><span>${formatSize(data.original_size)}</span>
-        </div>
-        <div class="stat-row">
-          <span>Compressed size</span><span>${formatSize(data.size)}</span>
-        </div>
-        <div class="stat-row highlight">
-          <span>Size reduction</span><span>${data.reduction}%</span>
-        </div>`;
-      showResult('Compression Complete!', 'Your PDF has been compressed.', 
+        <div class="stat-row"><span>Original size</span><span>${formatSize(data.original_size)}</span></div>
+        <div class="stat-row"><span>Compressed size</span><span>${formatSize(data.size)}</span></div>
+        <div class="stat-row highlight"><span>Size reduction</span><span>${data.reduction}%</span></div>`;
+      showResult('Compression Complete!', 'Your PDF has been compressed.',
         [{ url: data.download_url, name: data.filename, size: data.size }], statsHtml);
     } catch(e) { hideLoading(); toast('Network error. Please try again.', 'error'); }
   }
