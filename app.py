@@ -7,6 +7,8 @@ from utils.convert import convert_image_to_pdf
 from utils.compress import compress_pdf
 from utils.rotate import rotate_pdf
 from config import config
+from utils.cleanup import init_scheduler
+import uuid
 
 def create_app(config_name='production'):
     app = Flask(__name__)
@@ -15,6 +17,9 @@ def create_app(config_name='production'):
     # Ensure the upload and result folders exist
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     os.makedirs(app.config['RESULT_FOLDER'], exist_ok=True)
+
+    # Start background cleanup scheduler to delete old files
+    init_scheduler(app)
 
     @app.route('/')
     def index():
@@ -27,8 +32,10 @@ def create_app(config_name='production'):
             return jsonify({'error': 'No files selected'}), 400
 
         # Validate total size
-        total_size = sum(len(file.read()) for file in files)
+        total_size = 0
         for file in files:
+            file.seek(0, os.SEEK_END)
+            total_size += file.tell()
             file.seek(0)  # Reset file pointers after reading
         
         if total_size > MAX_TOTAL_SIZE:
@@ -40,17 +47,19 @@ def create_app(config_name='production'):
                 if not allowed_file(file.filename):
                     return jsonify({'error': 'Invalid file type. Only PDFs are allowed.'}), 400
                 
-                file_data = file.read()
-                if len(file_data) > MAX_FILE_SIZE:
-                    return jsonify({'error': f'File {file.filename} is too large (max 10MB per file)'}), 400
+                file.seek(0, os.SEEK_END)
+                file_size = file.tell()
                 file.seek(0)
+
+                if file_size > MAX_FILE_SIZE:
+                    return jsonify({'error': 'One of the files exceeds the maximum allowed size (max 10MB per file)'}), 400
                     
                 filename = secure_filename(file.filename)
                 file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
                 file.save(file_path)
                 file_paths.append(file_path)
 
-            output_filename = 'merged.pdf'
+            output_filename = f'merged_{uuid.uuid4().hex}.pdf'
             output_path = os.path.join(app.config['RESULT_FOLDER'], output_filename)
 
             merge_pdfs(file_paths, output_path)
@@ -125,7 +134,7 @@ def create_app(config_name='production'):
             file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             file.save(file_path)
 
-            output_filename = os.path.splitext(filename)[0] + '.pdf'
+            output_filename = f"{os.path.splitext(filename)[0]}_{uuid.uuid4().hex}.pdf"
             output_path = os.path.join(app.config['RESULT_FOLDER'], output_filename)
 
             with open(output_path, 'wb') as output_file:
@@ -163,7 +172,7 @@ def create_app(config_name='production'):
             file.save(file_path)
 
             original_size = os.path.getsize(file_path)
-            output_filename = 'compressed_' + filename
+            output_filename = f'compressed_{uuid.uuid4().hex}_{filename}'
             output_path = os.path.join(app.config['RESULT_FOLDER'], output_filename)
 
             writer = compress_pdf(file_path)
@@ -208,7 +217,7 @@ def create_app(config_name='production'):
             if degrees not in [90, 180, 270]:
                 return jsonify({'error': 'Rotation must be 90, 180, or 270 degrees'}), 400
 
-            output_filename = 'rotated_' + filename
+            output_filename = f'rotated_{uuid.uuid4().hex}_{filename}'
             output_path = os.path.join(app.config['RESULT_FOLDER'], output_filename)
 
             rotate_pdf(file_path, output_path, degrees)

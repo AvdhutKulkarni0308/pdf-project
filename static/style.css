@@ -12,9 +12,9 @@
   --c-rotate:   #f59e0b;   /* amber */
 
   /* Neutrals */
-  --dark:   #14141e;
+  --dark:   #522d2d;
   --ink:    #1a1a2e;
-  --paper:  #f0f0f5;
+  --paper:  #f6f6f4;
   --white:  #ffffff;
   --muted:  #5a5a78;
   --light:  #e4e4ef;
@@ -27,13 +27,30 @@
   /* Lift shadow (shared) */
   --sh-base: 5px 5px 0 var(--ink);
   --sh-lift: 9px 9px 0 var(--ink);
+  --active-theme-color: var(--c-merge);
 }
+
+[data-theme="merge"] { --active-theme-color: var(--c-merge); }
+[data-theme="split"] { --active-theme-color: var(--c-split); }
+[data-theme="compress"] { --active-theme-color: var(--c-compress); }
+[data-theme="convert"] { --active-theme-color: var(--c-convert); }
+[data-theme="rotate"] { --active-theme-color: var(--c-rotate); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
+/* Apply Press Start 2P to headings */
+h1, h2, h3, h4, h5, h6, .logo-text {
+  font-family: 'Press Start 2P', monospace;
+  font-weight: normal !important;
+  letter-spacing: normal !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase;
+  font-weight: 1000;
+}
+
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Cascadia Code', 'Consolas', 'Fira Code', monospace;
   background: var(--dark);
   min-height: 100vh;
   overflow-x: hidden;
@@ -156,15 +173,18 @@ body {
   /* punchy underline style */
   position: relative;
   display: inline-block;
-  color: var(--c-merge);
+  color: white;
+  transition: color 0.3s ease;
+  background-color: var(--active-theme-color);
 }
 .hero-highlight::after {
   content: '';
   position: absolute;
   bottom: 2px; left: 0; right: 0;
   height: 5px;
-  background: var(--c-split);
+  background: var(--active-theme-color);
   border-radius: 3px;
+  transition: background-color 0.3s ease;
 }
 
 .hero-sub {

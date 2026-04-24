@@ -20,8 +20,9 @@ def split_pdf(input_path, page_number, output_folder='results'):
     for page in range(page_number, total_pages):
         writer2.add_page(reader.pages[page])
     
-    output_path1 = 'part1.pdf'
-    output_path2 = 'part2.pdf'
+    import uuid
+    output_path1 = f'part1_{uuid.uuid4().hex}.pdf'
+    output_path2 = f'part2_{uuid.uuid4().hex}.pdf'
     
     with open(os.path.join(output_folder, output_path1), 'wb') as output1:
         writer1.write(output1)

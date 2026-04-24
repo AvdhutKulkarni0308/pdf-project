@@ -17,14 +17,14 @@ def convert_image_to_pdf(image_path):
             temp_path = os.path.splitext(image_path)[0] + '.jpg'
             image.save(temp_path, 'JPEG')
         
-        # Convert to PDF
-        pdf_bytes = img2pdf.convert(temp_path)
-        
-        # If we created a temporary file, clean it up
-        if temp_path != image_path:
-            os.remove(temp_path)
-            
-        return pdf_bytes
+        try:
+            # Convert to PDF
+            pdf_bytes = img2pdf.convert(temp_path)
+            return pdf_bytes
+        finally:
+            # If we created a temporary file, clean it up
+            if temp_path != image_path and os.path.exists(temp_path):
+                os.remove(temp_path)
         
     except Exception as e:
         raise Exception(f"Error converting image to PDF: {str(e)}")

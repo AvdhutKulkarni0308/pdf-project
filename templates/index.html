@@ -7,9 +7,9 @@
   <meta name="description" content="Merge, split, compress, rotate, and convert PDFs — all free, fast, and in your browser.">
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-theme="merge">
 
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container"></div>
@@ -268,6 +268,7 @@
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      document.body.setAttribute('data-theme', btn.dataset.tab);
     });
   });
 
@@ -327,7 +328,8 @@
     const t = document.createElement('div');
     t.className = `toast toast-${type}`;
     const icons = { success: 'check-circle', error: 'exclamation-circle', info: 'info-circle' };
-    t.innerHTML = `<i class="fas fa-${icons[type] || 'info-circle'}"></i> ${msg}`;
+    t.innerHTML = `<i class="fas fa-${icons[type] || 'info-circle'}"></i> <span class="toast-msg"></span>`;
+    t.querySelector('.toast-msg').textContent = msg;
     document.getElementById('toastContainer').appendChild(t);
     setTimeout(() => t.classList.add('show'), 10);
     setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 4000);

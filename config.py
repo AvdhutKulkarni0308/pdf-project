@@ -10,6 +10,7 @@ class Config:
     RESULT_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results')
 
 class ProductionConfig(Config):
+    SECRET_KEY = os.environ['SECRET_KEY']
     DEBUG = False
     TESTING = False
 
