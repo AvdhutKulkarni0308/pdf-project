@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Toolkit — Your All-in-One PDF Tools</title>
+  <meta name="description" content="Merge, split, compress, rotate, and convert PDFs — all free, fast, and in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body data-theme="merge">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ===================== PAGE ===================== -->
+  <div class="page-wrap">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-badge">⚡</span>
+          <span class="logo-text">PDF<span class="logo-accent">Toolkit</span></span>
+        </div>
+        <div class="header-chips">
+          <span class="hchip hchip-pink"><i class="fas fa-lock"></i> Secure</span>
+          <span class="hchip hchip-blue"><i class="fas fa-bolt"></i> Fast</span>
+          <span class="hchip hchip-green"><i class="fas fa-infinity"></i> Free</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- APP CONTAINER -->
+    <div class="app-container">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-badge">✨ 100% Free &amp; Instant — No Sign-up</div>
+        <h1 class="hero-title">All Your PDF Tools<br><span class="hero-highlight">in One Place</span></h1>
+        <p class="hero-sub">Note: This is a static demo. PDF processing requires backend server. <a href="https://github.com/AvdhutKulkarni0308/pdf-project" style="color: #3b7bff; text-decoration: underline;">Learn how to deploy with backend</a>.</p>
+      </section>
+
+      <!-- FEATURES STRIP -->
+      <section class="features-strip">
+        <div class="feature-chip fc-pink"><i class="fas fa-lock"></i> Private &amp; Secure</div>
+        <div class="feature-chip fc-blue"><i class="fas fa-bolt"></i> Fast Processing</div>
+        <div class="feature-chip fc-purple"><i class="fas fa-infinity"></i> No File Limits</div>
+        <div class="feature-chip fc-green"><i class="fas fa-mobile-alt"></i> Mobile Friendly</div>
+      </section>
+
+      <!-- INFO SECTION -->
+      <section style="padding: 3rem 2rem; text-align: center; background: var(--paper);">
+        <h2 style="font-family: 'Press Start 2P', monospace; font-size: 1.5rem; color: var(--ink); margin-bottom: 1rem;">Features</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+          <div style="padding: 1.5rem; background: white; border: 2.5px solid var(--ink); border-radius: 12px;">
+            <i class="fas fa-layer-group" style="font-size: 2rem; color: #ff3b6e; margin-bottom: 0.5rem;"></i>
+            <h3 style="font-weight: bold; margin: 0.5rem 0;">Merge PDFs</h3>
+            <p style="color: #5a5a78; font-size: 0.9rem;">Combine multiple PDF files into one</p>
+          </div>
+          <div style="padding: 1.5rem; background: white; border: 2.5px solid var(--ink); border-radius: 12px;">
+            <i class="fas fa-cut" style="font-size: 2rem; color: #3b7bff; margin-bottom: 0.5rem;"></i>
+            <h3 style="font-weight: bold; margin: 0.5rem 0;">Split PDF</h3>
+            <p style="color: #5a5a78; font-size: 0.9rem;">Split at any page number</p>
+          </div>
+          <div style="padding: 1.5rem; background: white; border: 2.5px solid var(--ink); border-radius: 12px;">
+            <i class="fas fa-compress-alt" style="font-size: 2rem; color: #a855f7; margin-bottom: 0.5rem;"></i>
+            <h3 style="font-weight: bold; margin: 0.5rem 0;">Compress PDF</h3>
+            <p style="color: #5a5a78; font-size: 0.9rem;">Reduce file size easily</p>
+          </div>
+          <div style="padding: 1.5rem; background: white; border: 2.5px solid var(--ink); border-radius: 12px;">
+            <i class="fas fa-image" style="font-size: 2rem; color: #06b6d4; margin-bottom: 0.5rem;"></i>
+            <h3 style="font-weight: bold; margin: 0.5rem 0;">Image → PDF</h3>
+            <p style="color: #5a5a78; font-size: 0.9rem;">Convert JPG, PNG to PDF</p>
+          </div>
+          <div style="padding: 1.5rem; background: white; border: 2.5px solid var(--ink); border-radius: 12px;">
+            <i class="fas fa-redo" style="font-size: 2rem; color: #f59e0b; margin-bottom: 0.5rem;"></i>
+            <h3 style="font-weight: bold; margin: 0.5rem 0;">Rotate PDF</h3>
+            <p style="color: #5a5a78; font-size: 0.9rem;">Rotate pages 90°, 180°, 270°</p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /app-container -->
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>PDF Toolkit &copy; 2025 — Deploy with a backend to process files. <a href="https://github.com/AvdhutKulkarni0308/pdf-project" style="color: inherit; text-decoration: underline;">View on GitHub</a></p>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+<script>
+  // Smooth tab navigation demo
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.body.setAttribute('data-theme', btn.dataset.tab);
+    });
+  });
+</script>
+</body>
+</html>

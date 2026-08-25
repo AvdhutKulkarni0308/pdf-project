@@ -1,0 +1,245 @@
+/* =========================================================
+   PDF Toolkit — Bold Neo-Brutalist / Punchy Color Theme
+   ========================================================= */
+
+/* ---- Per-tool color tokens ---- */
+:root {
+  /* Tool colors */
+  --c-merge:    #ff3b6e;   /* hot pink  */
+  --c-split:    #3b7bff;   /* electric blue */
+  --c-compress: #a855f7;   /* purple */
+  --c-convert:  #06b6d4;   /* cyan */
+  --c-rotate:   #f59e0b;   /* amber */
+
+  /* Neutrals */
+  --dark:   #522d2d;
+  --ink:    #1a1a2e;
+  --paper:  #f6f6f4;
+  --white:  #ffffff;
+  --muted:  #5a5a78;
+  --light:  #e4e4ef;
+
+  /* Sizes */
+  --radius:    18px;
+  --radius-sm: 12px;
+  --border:    2.5px solid var(--ink);
+
+  /* Lift shadow (shared) */
+  --sh-base: 5px 5px 0 var(--ink);
+  --sh-lift: 9px 9px 0 var(--ink);
+  --active-theme-color: var(--c-merge);
+}
+
+[data-theme="merge"] { --active-theme-color: var(--c-merge); }
+[data-theme="split"] { --active-theme-color: var(--c-split); }
+[data-theme="compress"] { --active-theme-color: var(--c-compress); }
+[data-theme="convert"] { --active-theme-color: var(--c-convert); }
+[data-theme="rotate"] { --active-theme-color: var(--c-rotate); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* Apply Press Start 2P to headings */
+h1, h2, h3, h4, h5, h6, .logo-text {
+  font-family: 'Press Start 2P', monospace;
+  font-weight: normal !important;
+  letter-spacing: normal !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase;
+  font-weight: 1000;
+}
+
+body {
+  font-family: 'Cascadia Code', 'Consolas', 'Fira Code', monospace;
+  background: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* subtle dot grid on dark bg */
+  background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ================================================ HEADER */
+.site-header {
+  background: var(--white);
+  border-bottom: var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+
+.logo-badge {
+  width: 36px; height: 36px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+
+.logo-accent { color: var(--c-merge); }
+
+.header-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hchip {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 50px;
+  border: 2px solid var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.hchip:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 var(--ink); }
+
+.hchip-pink   { background: var(--c-merge);    color: var(--white); }
+.hchip-blue   { background: var(--c-split);    color: var(--white); }
+.hchip-green  { background: #10b981;            color: var(--white); }
+
+/* ================================================ PAGE WRAP */
+.page-wrap { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ================================================ APP CONTAINER */
+.app-container {
+  max-width: 820px;
+  width: 100%;
+  margin: 2.5rem auto;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--ink);
+  overflow: hidden;
+  padding: 0 0 2rem;
+}
+
+/* ================================================ HERO */
+.hero {
+  text-align: center;
+  padding: 3.5rem 2rem 2rem;
+  background: var(--white);
+  border-bottom: var(--border);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50px;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.hero-highlight {
+  /* punchy underline style */
+  position: relative;
+  display: inline-block;
+  color: white;
+  transition: color 0.3s ease;
+  background-color: var(--active-theme-color);
+}
+.hero-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 0; right: 0;
+  height: 5px;
+  background: var(--active-theme-color);
+  border-radius: 3px;
+  transition: background-color 0.3s ease;
+}
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.65;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ================================================ FEATURES STRIP */
+.features-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1.75rem 1.5rem;
+  border-top: var(--border);
+  margin: 1.5rem 0 0;
+}
+
+.feature-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--white);
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.feature-chip:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 var(--ink); }
+
+.fc-pink   { background: var(--c-merge); }
+.fc-blue   { background: var(--c-split); }
+.fc-purple { background: var(--c-compress); }
+.fc-green  { background: #10b981; }
+
+/* ================================================ FOOTER */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1.5rem 2.5rem;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ================================================ RESPONSIVE */
+@media (max-width: 640px) {
+  .app-container { margin: 1rem; border-radius: 20px; }
+  .hero { padding: 2.5rem 1.25rem 1.5rem; }
+  .header-chips { display: none; }
+}
