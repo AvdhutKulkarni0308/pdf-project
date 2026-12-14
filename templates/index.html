@@ -377,7 +377,7 @@
     Array.from(input.files).forEach(f => fd.append('files', f));
     showLoading('Merging PDFs...');
     try {
-      const res = await fetch('/merge', { method: 'POST', body: fd });
+      const res = await fetch('/api/merge', { method: 'POST', body: fd });
       const data = await res.json();
       hideLoading();
       if (!res.ok || data.error) { toast(data.error || 'Merge failed.', 'error'); return; }
@@ -397,7 +397,7 @@
     fd.append('page', page);
     showLoading('Splitting PDF...');
     try {
-      const res = await fetch('/split', { method: 'POST', body: fd });
+      const res = await fetch('/api/split', { method: 'POST', body: fd });
       const data = await res.json();
       hideLoading();
       if (!res.ok || data.error) { toast(data.error || 'Split failed.', 'error'); return; }
@@ -414,7 +414,7 @@
     fd.append('file', input.files[0]);
     showLoading('Compressing PDF...');
     try {
-      const res = await fetch('/compress', { method: 'POST', body: fd });
+      const res = await fetch('/api/compress', { method: 'POST', body: fd });
       const data = await res.json();
       hideLoading();
       if (!res.ok || data.error) { toast(data.error || 'Compression failed.', 'error'); return; }
@@ -435,7 +435,7 @@
     fd.append('image', input.files[0]);
     showLoading('Converting image to PDF...');
     try {
-      const res = await fetch('/convert', { method: 'POST', body: fd });
+      const res = await fetch('/api/convert', { method: 'POST', body: fd });
       const data = await res.json();
       hideLoading();
       if (!res.ok || data.error) { toast(data.error || 'Conversion failed.', 'error'); return; }
@@ -461,7 +461,7 @@
     fd.append('degrees', selectedDeg);
     showLoading(`Rotating PDF by ${selectedDeg}°...`);
     try {
-      const res = await fetch('/rotate', { method: 'POST', body: fd });
+      const res = await fetch('/api/rotate', { method: 'POST', body: fd });
       const data = await res.json();
       hideLoading();
       if (!res.ok || data.error) { toast(data.error || 'Rotation failed.', 'error'); return; }
