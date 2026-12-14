@@ -1,11 +1,14 @@
-import os
 import uuid
 from flask import Blueprint, request, jsonify, current_app
-from werkzeug.utils import secure_filename
 
 from app.core import pdf_service
 from app.core.storage import StorageService
-from app.core.validators import validate_image_upload
+from app.core.validators import (
+    validate_multi_image_upload,
+    safe_upload_filename,
+    safe_pdf_filename,
+    clean_display_name,
+)
 
 convert_bp = Blueprint("convert", __name__)
 
@@ -16,33 +19,48 @@ def _storage():
 
 @convert_bp.route("/convert", methods=["POST"])
 def convert():
-    file = request.files.get("image")
-    ok, err = validate_image_upload(file)
+    files = request.files.getlist("images")
+    if not files and "image" in request.files:
+        files = [request.files.get("image")]
+
+    ok, err = validate_multi_image_upload(files)
     if not ok:
         return jsonify({"error": err}), 400
 
     storage = _storage()
-    filename = f"{uuid.uuid4().hex}_{secure_filename(file.filename)}"
-    upload_path = storage.save_upload(file, filename)
+    upload_paths = []
 
-    stem = os.path.splitext(secure_filename(file.filename))[0]
-    output_filename = f"{stem}_{uuid.uuid4().hex}.pdf"
+    if len(files) == 1:
+        output_filename = safe_pdf_filename(files[0].filename)
+        display_name = clean_display_name(files[0].filename)
+    else:
+        output_filename = f"images_{uuid.uuid4().hex}.pdf"
+        display_name = "images_combined.pdf"
+
     output_path = storage.result_path(output_filename)
 
     try:
-        pdf_bytes = pdf_service.convert_image(upload_path)
+        for file in files:
+            filename = safe_upload_filename(file.filename)
+            upload_paths.append(storage.save_upload(file, filename))
+
+        pdf_bytes = pdf_service.convert_images(upload_paths)
         with open(output_path, "wb") as f:
             f.write(pdf_bytes)
 
         return jsonify({
             "success": True,
             "filename": output_filename,
+            "display_name": display_name,
+            "page_count": len(files),
             "size": storage.result_size(output_filename),
             "download_url": f"/api/download/{output_filename}",
         })
 
     except Exception:
+        storage.delete(output_path)
         current_app.logger.exception("Convert operation failed")
-        return jsonify({"error": "Conversion failed. Please ensure the file is a valid image."}), 500
+        return jsonify({"error": "Conversion failed. Please ensure all files are valid images."}), 500
     finally:
-        storage.delete(upload_path)
+        for path in upload_paths:
+            storage.delete(path)

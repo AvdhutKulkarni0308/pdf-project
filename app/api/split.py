@@ -1,10 +1,12 @@
-import uuid
 from flask import Blueprint, request, jsonify, current_app
-from werkzeug.utils import secure_filename
 
 from app.core import pdf_service
 from app.core.storage import StorageService
-from app.core.validators import validate_pdf_upload
+from app.core.validators import (
+    validate_pdf_upload,
+    safe_upload_filename,
+    clean_display_name,
+)
 
 split_bp = Blueprint("split", __name__)
 
@@ -28,7 +30,7 @@ def split():
         return jsonify({"error": "Please enter a valid page number (integer ≥ 1)."}), 400
 
     storage = _storage()
-    filename = f"{uuid.uuid4().hex}_{secure_filename(file.filename)}"
+    filename = safe_upload_filename(file.filename, default_ext="pdf")
     upload_path = storage.save_upload(file, filename)
 
     try:
@@ -37,8 +39,18 @@ def split():
         return jsonify({
             "success": True,
             "files": [
-                {"filename": name1, "size": storage.result_size(name1), "download_url": f"/api/download/{name1}"},
-                {"filename": name2, "size": storage.result_size(name2), "download_url": f"/api/download/{name2}"},
+                {
+                    "filename": name1,
+                    "display_name": clean_display_name(file.filename, "_part1"),
+                    "size": storage.result_size(name1),
+                    "download_url": f"/api/download/{name1}",
+                },
+                {
+                    "filename": name2,
+                    "display_name": clean_display_name(file.filename, "_part2"),
+                    "size": storage.result_size(name2),
+                    "download_url": f"/api/download/{name2}",
+                },
             ],
         })
 

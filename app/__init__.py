@@ -57,18 +57,19 @@ def create_app(config_name: str = None) -> Flask:
         return render_template("index.html")
 
     # ── Background cleanup scheduler ──────────────────────────────────────────
-    upload_folder  = app.config["UPLOAD_FOLDER"]
-    result_folder  = app.config["RESULT_FOLDER"]
-    max_age        = app.config["CLEANUP_MAX_AGE_SECONDS"]
-    interval_mins  = app.config["CLEANUP_INTERVAL_MINUTES"]
+    if not app.config.get("TESTING"):
+        upload_folder  = app.config["UPLOAD_FOLDER"]
+        result_folder  = app.config["RESULT_FOLDER"]
+        max_age        = app.config["CLEANUP_MAX_AGE_SECONDS"]
+        interval_mins  = app.config["CLEANUP_INTERVAL_MINUTES"]
 
-    def _cleanup_job():
-        cleanup_old_files(upload_folder, result_folder, max_age_seconds=max_age)
+        def _cleanup_job():
+            cleanup_old_files(upload_folder, result_folder, max_age_seconds=max_age)
 
-    scheduler.add_job(_cleanup_job, "interval", minutes=interval_mins, id="file_cleanup", replace_existing=True)
+        scheduler.add_job(_cleanup_job, "interval", minutes=interval_mins, id="file_cleanup", replace_existing=True)
 
-    if not scheduler.running:
-        scheduler.start()
-        app.logger.info("Background cleanup scheduler started (every %d min).", interval_mins)
+        if not scheduler.running:
+            scheduler.start()
+            app.logger.info("Background cleanup scheduler started (every %d min).", interval_mins)
 
     return app

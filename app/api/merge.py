@@ -1,10 +1,10 @@
 import uuid
 from flask import Blueprint, request, jsonify, current_app
-from werkzeug.utils import secure_filename
 
 from app.core import pdf_service
+from app.core.pdf_service import PdfProcessingError
 from app.core.storage import StorageService
-from app.core.validators import validate_multi_pdf_upload
+from app.core.validators import validate_multi_pdf_upload, safe_upload_filename
 
 merge_bp = Blueprint("merge", __name__)
 
@@ -26,24 +26,29 @@ def merge():
 
     storage = _storage()
     upload_paths = []
+    output_filename = f"merged_{uuid.uuid4().hex}.pdf"
+    output_path = storage.result_path(output_filename)
 
     try:
         for file in files:
-            filename = f"{uuid.uuid4().hex}_{secure_filename(file.filename)}"
+            filename = safe_upload_filename(file.filename, default_ext="pdf")
             upload_paths.append(storage.save_upload(file, filename))
 
-        output_filename = f"merged_{uuid.uuid4().hex}.pdf"
-        output_path = storage.result_path(output_filename)
         pdf_service.merge(upload_paths, output_path)
 
         return jsonify({
             "success": True,
             "filename": output_filename,
+            "display_name": "merged.pdf",
             "size": storage.result_size(output_filename),
             "download_url": f"/api/download/{output_filename}",
         })
 
+    except PdfProcessingError as exc:
+        storage.delete(output_path)
+        return jsonify({"error": str(exc)}), 400
     except Exception:
+        storage.delete(output_path)
         current_app.logger.exception("Merge operation failed")
         return jsonify({"error": "Merge failed. Please ensure all files are valid PDFs."}), 500
 
